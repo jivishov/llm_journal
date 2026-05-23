@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a RAG Study Assistant — LLM Journal</title>
+  <meta name="description" content="How I built a retrieval-augmented generation app for biomedical students using GPT-4, Qdrant, and Streamlit.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">☀</span>
+            <span class="theme-toggle-icon icon-moon">☾</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 01 — Foundations</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:750px;">
+        Building a RAG Study Assistant for Biomedical Students
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">November 2023</span>
+        <span class="article-meta-item">GPT-4 · Qdrant · Streamlit · Python</span>
+        <span class="article-meta-item">~8 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <div class="article-section-label">The Problem</div>
+      <h2>Why Build This</h2>
+      <p>
+        Describe the problem here. What were the biomedical students struggling
+        with? Why was a study assistant needed? What gap did this fill?
+      </p>
+
+      <div class="article-section-label">Approach</div>
+      <h2>Architecture &amp; Design</h2>
+      <p>
+        Walk through the technical decisions. Why RAG? Why Qdrant over other
+        vector stores? How did the Streamlit frontend work?
+      </p>
+      <p>
+        Include an architecture diagram here. You can use a Mermaid.js diagram
+        or a static image:
+      </p>
+
+      <!-- Example: architecture diagram placeholder -->
+      <div class="demo-embed">
+        <div class="demo-embed-header">
+          <span>Architecture Diagram</span>
+          <span>Mermaid.js</span>
+        </div>
+        <div id="architecture-diagram" style="padding:2rem;text-align:center;color:var(--text-muted);">
+          <!-- Replace with actual Mermaid diagram or image -->
+          <p><em>Diagram placeholder. Add your architecture image here or use Mermaid.js.</em></p>
+        </div>
+      </div>
+
+      <div class="article-section-label">Implementation</div>
+      <h2>Key Code</h2>
+      <p>
+        Show the critical parts of the implementation. Don't dump everything,
+        highlight the decisions that mattered.
+      </p>
+
+      <pre><code># Example: Document ingestion into Qdrant
+from qdrant_client import QdrantClient
+from qdrant_client.models import VectorParams, Distance
+
+client = QdrantClient(host="localhost", port=6333)
+
+client.create_collection(
+    collection_name="biomedical_docs",
+    vectors_config=VectorParams(
+        size=1536,
+        distance=Distance.COSINE
+    )
+)
+
+# ... your embedding and upload logic here</code></pre>
+
+      <div class="article-section-label">Interactive Demo</div>
+      <h2>Try It</h2>
+      <p>
+        If your Streamlit app is deployed, embed it here. If not, replace
+        with screenshots or a video walkthrough.
+      </p>
+
+      <!-- Example: embedded Streamlit app -->
+      <div class="demo-embed">
+        <div class="demo-embed-header">
+          <span>Live Demo</span>
+          <span>Streamlit</span>
+        </div>
+        <iframe
+          src="about:blank"
+          title="RAG Study Assistant Demo"
+          loading="lazy"
+        ></iframe>
+        <!-- Replace src with your deployed Streamlit URL, e.g.:
+             src="https://your-app.streamlit.app/?embed=true" -->
+      </div>
+
+      <div class="article-section-label">Outcomes</div>
+      <h2>What Happened</h2>
+      <p>
+        Quantify the impact. How many students used it? Did performance improve?
+        What feedback did you receive? Even rough numbers matter.
+      </p>
+
+      <div class="article-section-label">Lessons</div>
+      <h2>What I Learned &amp; What I'd Change</h2>
+      <p>
+        Be honest. What worked, what didn't. What would you do differently
+        with the knowledge you have now? This is what makes a portfolio
+        credible, not just showcasing wins.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <div class="series-nav-item prev" style="visibility:hidden;">
+        <!-- No previous article for the first one -->
+      </div>
+      <a href="measles-chatbot.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Measles Vaccination Chatbot</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 — LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
