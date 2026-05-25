@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Statistics Portal for Clinical Trials, with GPT-4 in the Loop — LLM Journal</title>
+  <meta name="description" content="Built a Streamlit portal of clinical-trial statistical calculators and layered GPT-4 on top to interpret the results in plain language. My first public LLM-assisted tool.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 01 — Foundations</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:750px;">
+        A Statistics Portal for Clinical Trials, with GPT-4 in the Loop
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">September 2023</span>
+        <span class="article-meta-item">Python &middot; Streamlit &middot; GPT-4 &middot; OpenAI API</span>
+        <span class="article-meta-item">~5 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        Data analysis is built on statistics, and good statistics matter even more in scientific
+        research. In my own field &mdash; biomedical research in Azerbaijan &mdash; I had been
+        noticing for a while that the statistical analysis in many local papers and clinical trials
+        was thin. Tests were misused or skipped entirely. Some of that was a tooling problem: the
+        calculators researchers actually need are scattered across packages, command-line tools, or
+        paywalled software. I wanted to put the most common clinical-trial statistics in one place
+        and make them easy to use from a browser.
+      </p>
+
+      <p>
+        So I built a Streamlit portal in Python with one calculator per statistical test &mdash;
+        Cox Regression, Spearman Correlation, and a handful of others &mdash; each on its own page.
+        Hosting was Streamlit Community Cloud, and the code lived on GitHub, open to read or fork.
+        I asked researchers to cite the portal when using its calculators in published work.
+      </p>
+
+      <p>
+        The part I added on top is what made it more interesting. After a user ran the Cox
+        Regression or Spearman Correlation calculator, the numerical output was passed through the
+        GPT-4 API on my personal account and returned as a short written interpretation in plain
+        language. Instead of a researcher staring at a hazard ratio and a p-value and trying to
+        remember what they meant, the portal told them what the numbers meant in the context of
+        their study. The plan, which I noted in the launch post, was to swap the paid GPT-4 call
+        for a free local model like Llama as soon as the open models caught up.
+        Machine-learning-based analyses were queued for a later release.
+      </p>
+
+      <pre><code># The interpretation layer, in shape if not exact wording.
+# Deterministic code runs the stats; GPT-4 only reads the numbers back.
+
+from openai import OpenAI
+
+client = OpenAI()
+
+SYSTEM = (
+    "You explain clinical-trial statistics to a clinician. "
+    "Read the numbers in plain language. "
+    "Do not give medical advice. Do not invent values."
+)
+
+def interpret_cox(hazard_ratio, ci_low, ci_high, p_value, covariate):
+    user = (
+        f"Cox regression for covariate '{covariate}'. "
+        f"Hazard ratio = {hazard_ratio:.2f} "
+        f"(95% CI {ci_low:.2f}-{ci_high:.2f}), p = {p_value:.4f}. "
+        f"Explain what this means for the study."
+    )
+    resp = client.chat.completions.create(
+        model="gpt-4",
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user",   "content": user},
+        ],
+        temperature=0.2,
+    )
+    return resp.choices[0].message.content</code></pre>
+
+      <div class="demo-embed">
+        <div class="demo-embed-header">
+          <span>Live portal</span>
+          <span>Streamlit</span>
+        </div>
+        <iframe
+          src="https://kliniksinaqlar.streamlit.app/?embed=true"
+          title="Clinical Trials Statistics Portal"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <p>
+        This was the first thing I built with an LLM that I shipped publicly and that people
+        actually used in a research setting. Two things stayed with me from it. The first was that
+        the code itself had been written with substantial help from an LLM, and the result was
+        solid &mdash; not a toy. That was when it clicked for me that LLMs were going to change
+        how software gets written across the board, not in some abstract future, but already. The
+        second was that putting an LLM on top of a numerical output, rather than asking it to do
+        the math, was a far more useful pattern than letting the model try to be the calculator.
+      </p>
+
+      <p>
+        That &ldquo;let GPT-4 interpret the result&rdquo; pattern is a clean split: deterministic
+        code handles the math, the LLM handles the explanation. I&rsquo;d lean on it harder today,
+        and I would have wrapped the GPT-4 calls behind a small interface with a few tests around
+        the prompts, so I could swap models without re-checking everything by hand. I would also
+        have logged the inputs and the responses from day one. I shipped without that and lost
+        the chance to study how researchers actually used the interpretation feature.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <div class="series-nav-item prev" style="visibility:hidden;">
+        <!-- No previous article -->
+      </div>
+      <a href="clinical-protocols-pdf.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Learning RAG on Real Clinical Protocols</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

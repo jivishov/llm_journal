@@ -73,13 +73,87 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
-      var target = document.querySelector(this.getAttribute('href'));
+      var href = this.getAttribute('href');
+      if (href === '#' || href === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      var target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
+
+  // ---- Timeline: drag-to-scroll + wheel-to-horizontal + click-to-section ----
+
+  var timeline = document.querySelector('.timeline');
+  if (timeline) {
+    var isDown = false;
+    var startX = 0;
+    var startScroll = 0;
+    var moved = 0;            // total px moved during a drag — used to distinguish drag from click
+    var DRAG_THRESHOLD = 5;   // px
+
+    timeline.addEventListener('mousedown', function (e) {
+      // Only react to the primary (left) button
+      if (e.button !== 0) return;
+      isDown = true;
+      moved = 0;
+      startX = e.pageX;
+      startScroll = timeline.scrollLeft;
+      timeline.classList.add('is-dragging');
+    });
+
+    // Listen on window so the drag continues even if the cursor leaves the timeline
+    window.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      var dx = e.pageX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      timeline.scrollLeft = startScroll - dx;
+    });
+
+    window.addEventListener('mouseup', function () {
+      if (!isDown) return;
+      isDown = false;
+      // Defer removing the class so the click handler below can read `moved`
+      setTimeout(function () { timeline.classList.remove('is-dragging'); }, 0);
+    });
+
+    // Vertical wheel → horizontal scroll (only when there's overflow to scroll)
+    timeline.addEventListener('wheel', function (e) {
+      var canScrollHorizontally = timeline.scrollWidth > timeline.clientWidth;
+      if (!canScrollHorizontally) return;
+      // If the user is using a trackpad with horizontal intent, leave it alone
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      timeline.scrollLeft += e.deltaY;
+    }, { passive: false });
+
+    // Click (or Enter/Space) on a timeline item → scroll to its phase section
+    timeline.querySelectorAll('.timeline-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (moved > DRAG_THRESHOLD) return;  // it was a drag, not a click
+        var targetSel = item.getAttribute('data-scroll-target');
+        if (!targetSel) return;
+        var target = document.querySelector(targetSel);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      item.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var targetSel = item.getAttribute('data-scroll-target');
+        if (!targetSel) return;
+        var target = document.querySelector(targetSel);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
 
   // ---- Active nav highlighting on scroll ----
 

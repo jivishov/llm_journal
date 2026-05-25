@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Biomedical Study Assistant for My Students — LLM Journal</title>
+  <meta name="description" content="My first RAG project: a textbook-grounded Q&A app for biomedical students, built on OpenStax and Rice University textbooks with LangChain, Qdrant, and GPT-4.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 01 — Foundations</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:750px;">
+        A Biomedical Study Assistant for My Students
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">November 2023</span>
+        <span class="article-meta-item">GPT-4 &middot; Qdrant &middot; LangChain &middot; RAG &middot; Streamlit</span>
+        <span class="article-meta-item">~5 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        A few weeks after shipping the statistics portal, I wanted to put an LLM in front of the
+        biomedical students I was teaching. The idea was simple: textbook chapters are dense, and
+        a chat-style assistant that quoted the textbook back at them in plain language seemed like
+        an obvious win. I picked the OpenStax and Rice University open-source biology and
+        chemistry textbooks as the knowledge base, so the answers would be grounded in actual
+        course material rather than whatever the model had memorized.
+      </p>
+
+      <p>
+        This was my first RAG project. I used Streamlit for the frontend, LangChain to glue the
+        pieces together, OpenAI&rsquo;s embeddings for the vector representation, and Qdrant as the
+        vector database. The interface was intentionally bare: a single text area with the app
+        logo above it, in the spirit of the Google homepage. One input, one button, one answer.
+        Retrieved chunks from Qdrant went into a GPT-4 prompt with instructions to answer only
+        from the textbook context.
+      </p>
+
+      <p>
+        Qdrant was my first real exposure to vector stores. The free tier was generous, the Python
+        client made sense quickly, and the documentation didn&rsquo;t make me hunt. I finished the
+        project committed to using Qdrant again in the next one.
+      </p>
+
+      <pre><code># Ingestion: chunk the textbook, embed, push to Qdrant.
+from qdrant_client import QdrantClient
+from qdrant_client.models import VectorParams, Distance, PointStruct
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings
+
+client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+client.create_collection(
+    collection_name="biomedchem",
+    vectors_config=VectorParams(size=1536, distance=Distance.COSINE),
+)
+
+splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=120)
+embedder = OpenAIEmbeddings(model="text-embedding-ada-002")
+
+chunks  = splitter.split_text(textbook_text)
+vectors = embedder.embed_documents(chunks)
+client.upsert(
+    collection_name="biomedchem",
+    points=[PointStruct(id=i, vector=v, payload={"text": c})
+            for i, (c, v) in enumerate(zip(chunks, vectors))],
+)
+
+# Query: embed the question, retrieve top-k, answer from context only.
+def answer(question, k=4):
+    qv  = embedder.embed_query(question)
+    hits = client.search(collection_name="biomedchem", query_vector=qv, limit=k)
+    context = "\n\n".join(h.payload["text"] for h in hits)
+    prompt = (
+        "Answer the question using only the context below. "
+        "If the context doesn't contain the answer, say so.\n\n"
+        f"Context:\n{context}\n\nQuestion: {question}"
+    )
+    return chat_gpt4(prompt)</code></pre>
+
+      <p>
+        I demoed the app in class. I walked students through how to ask focused questions, how to
+        ask for practice multiple-choice questions, how to ask for analogies for a concept they
+        had read but not absorbed. The app worked. The students did not use it.
+      </p>
+
+      <p>
+        That outcome was the most useful thing this project taught me &mdash; more useful than any
+        of the technical work. The interface wasn&rsquo;t the problem; you can&rsquo;t get simpler
+        than a single text area. The problem was that for someone who doesn&rsquo;t yet have a
+        feel for what a question can do, a blank input box is not a tool, it&rsquo;s a dead end.
+        The students who could have benefited most &mdash; the ones still building basic intuition
+        &mdash; were the ones least able to phrase the question that would have unlocked it.
+      </p>
+
+      <p>
+        My takeaway: an LLM tool is useful to two kinds of people, and only those two. Someone who
+        is already good at asking questions and wants to learn, or someone who already has domain
+        knowledge and wants to extend it. Everyone in between gets nothing from a chat box. If I
+        rebuilt this today I wouldn&rsquo;t start with a chat box at all. I&rsquo;d start with the
+        textbook table of contents, let students click into a chapter, and have the LLM offer
+        them concrete actions &mdash; &ldquo;summarize this section&rdquo;, &ldquo;give me five
+        practice questions&rdquo;, &ldquo;explain this paragraph with a different analogy&rdquo;.
+        Make the first question something the student doesn&rsquo;t have to invent.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="clinical-protocols-pdf.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">Learning RAG on Real Clinical Protocols</div>
+      </a>
+      <a href="autoplot.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Autoplot: Running Statistical Analysis Without Sending the Data</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

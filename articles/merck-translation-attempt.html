@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translating the Merck Manuals into Azerbaijani &mdash; LLM Journal</title>
+  <meta name="description" content="An attempt to build a respected open Azerbaijani medical reference by translating the Merck Manuals with a small group of physicians. A few articles in, the project stopped at the copyright wall.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 02 &mdash; From Functions to Workflows</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:800px;">
+        Translating the Merck Manuals into Azerbaijani: A Project That Ended at the Copyright Wall
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">May 2024</span>
+        <span class="article-meta-item">Translation &middot; Medical Corpus &middot; Azerbaijani</span>
+        <span class="article-meta-item">~5 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        By the time I had finished the Peyv&#601;ndaz measles chatbot, one thing was clear to me:
+        the LLMs of late 2023 and early 2024 were poor at Azerbaijani. Outputs were grammatically
+        rough, terminology was inconsistent, and in a clinical domain that was unacceptable. The
+        models were not going to fix themselves on a language with that little training data on
+        the public web. If I wanted RAG systems in Azerbaijani to work well, the only path I
+        could see was to put more good Azerbaijani-language medical content into the world for
+        them to lean on. Not for any specific app &mdash; for the long run.
+      </p>
+
+      <p>
+        Merck Manuals fit the brief. Physicians around the world have leaned on them for around
+        a hundred years. The professional edition covers most of what a clinician needs to look
+        up, written by working specialists, structured and concise. Translating a respected
+        reference like that into Azerbaijani would have been useful in its own right, and the
+        translated text would have been a clean, domain-rich corpus to feed future retrieval
+        systems.
+      </p>
+
+      <p>
+        I gathered a small group &mdash; medical students and a few physicians I knew personally
+        &mdash; and we started translating. The work was slow but the quality was real, because
+        the translators actually understood what they were translating. We picked a handful of
+        articles across a few specialties to test the workflow and the tone. We had a small set
+        of finished translations in hand fairly quickly.
+      </p>
+
+      <p>
+        Then I tried to reach Merck. They did not respond for several weeks &mdash; a few months,
+        actually &mdash; and when they finally did, the answer was a hard no. They do not allow
+        translated derivative works without their authorization, and they did not authorize
+        third-party translations of their material. I offered the simple counter: my group had
+        domain experts and was proficient in both languages; we would do the work and they could
+        review it. The answer was that they did not have the resources on their side to
+        coordinate or vet a translation project, and they did not want to delegate it externally
+        either. The articles we had translated were never released.
+      </p>
+
+      <p>
+        That was the end of the Merck route, and it was the end of the project in its original
+        form. A corpus-building effort in an underserved language is worth doing, but it cannot
+        rest on translating someone else&rsquo;s copyrighted reference. The next version of this
+        idea, if I get to it, has to start from material that is either open-licensed or
+        originally authored. That is a much slower project, and it is the right one.
+      </p>
+
+      <p>
+        Around the same window I also ran a small side experiment with Groq&rsquo;s API,
+        translating a single Azerbaijani anatomy text automatically just to see how usable LLM
+        translation had become for the language. That side path is what lives in my
+        <code>TRANSLATION</code> folder; the Merck work above lived in shared documents
+        elsewhere.
+      </p>
+
+      <p>
+        One thing this taught me: talk to the rights holder before the volunteer group, not
+        after. We spent good time and goodwill on a version of the project that was never going
+        to ship. The motivation it left me with &mdash; better Azerbaijani-language medical text
+        matters &mdash; is still active. The path I picked to get there was the wrong one.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="peyvendaz-measles-chatbot.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">Peyv&#601;ndaz: A Measles Awareness Chatbot in Azerbaijani</div>
+      </a>
+      <a href="deskcoder.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Deskcoder: A Personal Desktop Coding Assistant</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

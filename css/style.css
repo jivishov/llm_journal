@@ -206,7 +206,7 @@ a:hover {
 }
 
 .hero {
-  padding: 3.5rem 0 2.5rem;
+  padding: 1.75rem 0 1.25rem;
   border-bottom: 1px solid var(--border);
   position: relative;
 }
@@ -229,7 +229,7 @@ a:hover {
   color: var(--accent);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.375rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -251,7 +251,7 @@ a:hover {
   letter-spacing: -0.03em;
   color: var(--text-primary);
   max-width: 800px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .hero h1 em {
@@ -262,9 +262,9 @@ a:hover {
 .hero-description {
   font-size: 1.1rem;
   color: var(--text-secondary);
-  max-width: 600px;
+  max-width: none;     /* extend to the full container width (matches timeline's right edge) */
   line-height: 1.8;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 .hero-meta {
@@ -288,15 +288,15 @@ a:hover {
 /* ---- Phase Sections ---- */
 
 .phase-section {
-  padding: 2rem 0 1.5rem;
+  padding: 1rem 0 0.75rem;
 }
 
 .phase-header {
   display: flex;
   align-items: baseline;
   gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -416,42 +416,89 @@ a:hover {
   letter-spacing: 0.03em;
 }
 
-/* ---- Timeline (vertical, on landing page) ---- */
+/* ---- Timeline (horizontally scrollable row, vertical fallback on narrow screens) ---- */
 
+/* Outer = scroll viewport. Hidden scrollbar across browsers. */
 .timeline {
   position: relative;
-  padding: 2rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;         /* Firefox */
+  -ms-overflow-style: none;      /* legacy Edge / IE */
+  cursor: grab;                  /* hand cursor invites drag-to-scroll */
+  user-select: none;             /* avoid text-selection during drag */
 }
 
-.timeline::before {
+.timeline.is-dragging {
+  cursor: grabbing;
+}
+
+.timeline::-webkit-scrollbar {
+  display: none;                 /* WebKit (Chrome, Safari, modern Edge) */
+}
+
+/* Inner = flex row that grows past the viewport when there are many items.
+   Putting the connecting line on the track (not the viewport) means the line
+   stretches across ALL items, not just the visible portion. */
+.timeline-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 1rem 0 0.5rem;
+  min-width: 100%;               /* fill the viewport at minimum */
+}
+
+/* Horizontal connecting line, passing through the dot centers */
+.timeline-track::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--border-light) 10%, var(--border-light) 90%, transparent);
+  top: calc(1rem + 6px);
+  left: 1rem;
+  right: 1rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-light) 5%, var(--border-light) 95%, transparent);
 }
 
 .timeline-item {
-  position: relative;
-  padding-left: 2.5rem;
-  padding-bottom: 2.5rem;
+  flex: 1 0 220px;               /* grow when there's room, never shrink below 220px (forces scroll instead) */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  cursor: pointer;               /* each item is clickable, jumps to its phase */
+  transition: transform var(--transition);
 }
 
-.timeline-item:last-child {
-  padding-bottom: 0;
+.timeline-item:hover .timeline-content h4 {
+  color: var(--accent);
+}
+
+.timeline-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.timeline-content h4 {
+  transition: color var(--transition);
+}
+
+/* While the user is drag-scrolling the row, suppress per-item clicks */
+.timeline.is-dragging .timeline-item {
+  cursor: grabbing;
 }
 
 .timeline-dot {
-  position: absolute;
-  left: -4px;
-  top: 6px;
+  position: relative;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--bg-primary);
   border: 2px solid var(--accent);
+  margin-bottom: 0.625rem;
+  z-index: 1;                    /* sit on top of the connecting line */
 }
 
 .timeline-dot.active {
@@ -477,6 +524,67 @@ a:hover {
 .timeline-content p {
   font-size: 0.85rem;
   color: var(--text-secondary);
+}
+
+/* On narrow screens, revert to the original vertical timeline so items stay readable */
+@media (max-width: 720px) {
+  .timeline {
+    overflow-x: visible;
+  }
+
+  .timeline-track {
+    display: block;
+    padding: 1rem 0;
+    min-width: 0;
+  }
+
+  .timeline-track::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(to bottom, transparent, var(--border-light) 10%, var(--border-light) 90%, transparent);
+  }
+
+  .timeline-item {
+    display: block;
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    margin-bottom: 0;
+  }
+}
+
+/* ---- Back-to-top link (one per phase section) ---- */
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition), transform var(--transition);
+}
+
+.back-to-top:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
 }
 
 /* ---- Article Page ---- */

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medaid: An LLM Assistant for Medical Billing in Azerbaijan &mdash; LLM Journal</title>
+  <meta name="description" content="A tool for physicians to query the Azerbaijani State Mandatory Health Insurance service and code list. A cardiology-focused version was presented at the National Cardiology Conference in December 2025.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 03 &mdash; Long-Form Builds</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:800px;">
+        Medaid: An LLM Assistant for Medical Billing in Azerbaijan
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">Mid 2024 &ndash; End 2025</span>
+        <span class="article-meta-item">Python &middot; RAG &middot; GPT-4 &middot; Healthcare</span>
+        <span class="article-meta-item">~5 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        Every physician working in the Azerbaijani public system deals with the same chore:
+        matching the patient&rsquo;s condition and the service they just performed to the right
+        entry in the State Mandatory Health Insurance service list. That list is long. It uses
+        local codes that have to be reconciled with ICD diagnoses. Billing depends on the match
+        being correct. Picking the wrong code, or picking one that does not exactly fit the
+        condition, costs the clinic money and the physician time arguing about it later. This is
+        the part of my work closest to the years I spent in clinical settings before I started
+        building LLM tools.
+      </p>
+
+      <p>
+        The official list is searchable, but the search is the kind of search that punishes you
+        for not using exactly the term that was used in the entry. Physicians have a description
+        of what they did, in their own words, sometimes in shorthand. The system has a fixed
+        vocabulary. The mismatch is structural, and a regex-style search will never solve it.
+        This is exactly the gap a language model is good at &mdash; reading the
+        physician&rsquo;s description, understanding what they actually did, and returning the
+        candidates from the service list that match it.
+      </p>
+
+      <p>
+        Medaid is a focused tool around that interaction. A physician types a free-text
+        description of the case &mdash; symptoms, working diagnosis, the service or services
+        performed. The output is a proposal; the clinician decides. The pattern is the same as
+        the clinical-trials portal: the LLM does not do the math, it explains the math. Here it
+        does not do the coding, it proposes the codes.
+      </p>
+
+      <p>
+        Two indexed sources sit behind a similarity search: the State Mandatory Health Insurance
+        service catalog and the ICD reference. A physician&rsquo;s free-text case description
+        retrieves a top-k from each. A final LLM pass picks the best-fit combinations and
+        returns each with a short justification. The model is constrained to the retrieved set
+        and is not allowed to invent a code that isn&rsquo;t in it.
+      </p>
+
+      <p>
+        A few physicians used it long enough to compare it to their old workflow and reported
+        the new one was faster. That feedback drove most of the practical adjustments; the rest
+        was guesswork on my side.
+      </p>
+
+      <p>
+        In December 2025 I gave an oral presentation about Medaid online at the National
+        Cardiology Conference. The cardiology angle was not an accident. The cardiologists I
+        know have been the most active group locally in pushing digital tools into their own
+        practice, and they were willing to actually use early versions and give honest feedback.
+      </p>
+
+      <p>
+        If I had to point to where the practical accuracy of Medaid came from, it was the
+        retrieval side, not the prompts. Tuning what got into the candidate set in the first
+        place made more difference for this tool than rewriting how the model picked among the
+        candidates.
+      </p>
+
+      <p>
+        The conference presentation marks where this tool hands off to the next one. The same
+        pattern &mdash; local domain expertise plus structured retrieval plus a model that
+        proposes rather than decides &mdash; is the spine of the cardiology clinical decision
+        support system I have been building since. Medaid is a billing assistant. The next thing
+        reaches further into the work clinicians actually do.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="teacheraide.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">Teacheraide: From a Socratic Tutor for Students to a Workflow for Teachers</div>
+      </a>
+      <a href="cardiology-cdss.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">A Cardiology Clinical Decision Support System</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

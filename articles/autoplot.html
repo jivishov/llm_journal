@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoplot: Running Statistical Analysis Without Sending the Data &mdash; LLM Journal</title>
+  <meta name="description" content="A multi-page Streamlit app at autoplot.az that ran statistical analysis without sending the data to the LLM. The model received the schema only and returned Python that the app executed locally.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 01 &mdash; Foundations</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:750px;">
+        Autoplot: Running Statistical Analysis Without Sending the Data
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">November 2023</span>
+        <span class="article-meta-item">Python &middot; Streamlit &middot; GPT-4-Turbo &middot; Code Generation</span>
+        <span class="article-meta-item">~5 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        After the clinical-trials portal shipped, the next step felt clear: instead of pre-built
+        calculators, let the LLM choose the test for the user. Most researchers I work with
+        come with a dataset and a rough question, not certainty about which statistical method
+        fits. Autoplot was the multi-page Streamlit app I built for that audience &mdash; Convert
+        File, Data Cleaning, Plot It, Help &mdash; published at <em>autoplot.az</em> and running
+        GPT-4-Turbo (<code>gpt-4-1106-preview</code>) behind the scenes.
+      </p>
+
+      <p>
+        The naive version was easy: send the data and the question to the LLM and ask for an
+        answer. It was also wrong on two counts. The first was scale. The analyses people
+        actually need an LLM to help with are the ones where the data is too big to eyeball in
+        Excel. Stuffing those datasets into a prompt is slow, expensive, and runs into context
+        limits fast. The second was privacy. By the end of 2023, people were already nervous
+        about feeding any kind of clinical or operational data to a chat API, and reasonably so.
+        For a tool meant to be used in medical research, that path was a non-starter.
+      </p>
+
+      <p>
+        The way around both problems was to stop sending the data and start sending the
+        <em>schema</em>. The LLM never saw the data. It received the schema only &mdash; column
+        names, inferred types, a one-line description &mdash; and returned Python that the
+        Streamlit app executed locally against the full dataset. When the code raised, the
+        traceback went back to the LLM with the original code; usually one extra round was
+        enough, occasionally two.
+      </p>
+
+      <p>
+        For testing I used the kind of datasets the audience actually had: classic
+        survival-analysis examples (colon, lung, ovarian cancer cohorts), CDC NNDSS surveillance
+        data on notifiable diseases, and a COVID epidemiology file I had been keeping. A
+        representative prompt from the real prompts file, paraphrased lightly for readability:
+      </p>
+
+      <p>
+        &ldquo;Plot the AUROC curve with AdmFrailIdx versus Status_1y_later_dead_0_alive_1.
+        AdmFrailIdx is the Edmonton Frailty Index of a patient. Status_1y_later_dead_0_alive_1
+        is survival status one year after surgery, 0 = dead, 1 = alive.&rdquo;
+      </p>
+
+      <p>
+        That is the shape of question Autoplot was good at: a researcher with a real dataset,
+        column names only they fully understood, and a specific clinical outcome to plot against.
+        The LLM made sense of the columns; the deterministic code did the actual statistics.
+      </p>
+
+      <p>
+        Two patterns from autoplot have outlived the project. The schema-only one &mdash; sending
+        column names and types instead of rows &mdash; I have used since for anything that
+        touches data the user does not want to share. The other was the retry-with-traceback
+        loop. That is the same loop that powers what we now call coding agents: generate, run,
+        capture the error, ask again. I was reinventing it in miniature, and I did not realize
+        at the time how broadly that pattern would generalize.
+      </p>
+
+      <p>
+        The one thing I would put in from day one if I rebuilt it is logging. Every question,
+        the schema it ran against, the final code, the retry count. That log would tell me
+        exactly which kinds of analyses the model was still bad at, and which had quietly
+        stopped needing retries as the models improved. I shipped without it.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="biomedchem-study-assistant.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">A Biomedical Study Assistant for My Students</div>
+      </a>
+      <a href="peyvendaz-measles-chatbot.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Peyv&#601;ndaz: A Measles Awareness Chatbot in Azerbaijani</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

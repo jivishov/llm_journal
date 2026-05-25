@@ -7,7 +7,7 @@
   <meta name="description" content="A 2.5-year journey building with Large Language Models. From RAG applications to robotics, documenting every project along the way.">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="top">
 
   <!-- Header -->
   <header class="site-header">
@@ -17,7 +17,7 @@
         <a href="#timeline">Timeline</a>
         <a href="#projects">Projects</a>
         <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
-        <a href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://linkedin.com/in/jivishov" target="_blank" rel="noopener">LinkedIn</a>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
           <div class="theme-toggle-track">
             <span class="theme-toggle-icon icon-sun">☀</span>
@@ -41,7 +41,7 @@
         Each article is a project case study, built from real work, not theory.
       </p>
       <div class="hero-meta">
-        <div class="hero-meta-item"><strong>Started</strong> Nov 2023</div>
+        <div class="hero-meta-item"><strong>Started</strong> Sep 2023</div>
         <div class="hero-meta-item"><strong>Projects</strong> 10+</div>
         <div class="hero-meta-item"><strong>Stack</strong> Python, LLM APIs, Streamlit, VS Code, Reflex</div>
       </div>
@@ -56,52 +56,54 @@
         <h2 class="phase-title">The Arc</h2>
       </div>
       <div class="timeline">
+        <div class="timeline-track">
 
-        <div class="timeline-item">
+        <div class="timeline-item" data-scroll-target="#projects" role="button" tabindex="0" aria-label="Jump to Phase 01 — Foundations">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <div class="timeline-date">Nov 2023</div>
-            <h4>First RAG Application</h4>
-            <p>Biomedical study assistant using GPT-4, Qdrant, and Streamlit.</p>
+            <div class="timeline-date">Sep 2023</div>
+            <h4>First Public Tool</h4>
+            <p>Clinical-trials statistics portal with a GPT-4 interpretation layer on top.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item" data-scroll-target="#projects" role="button" tabindex="0" aria-label="Jump to Phase 01 — Foundations">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <div class="timeline-date">Early 2024</div>
-            <h4>Public Health Chatbot</h4>
-            <p>Measles vaccination awareness tool for the population of Azerbaijan.</p>
+            <div class="timeline-date">Oct &ndash; Dec 2023</div>
+            <h4>RAG &amp; Localization</h4>
+            <p>PDF Q&amp;A over clinical protocols, a biomedical study assistant, and an Azerbaijani measles-vaccination chatbot.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item" data-scroll-target="#phase-2" role="button" tabindex="0" aria-label="Jump to Phase 02 — From Functions to Workflows">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <div class="timeline-date">Mid 2024</div>
-            <h4>Expanding Use Cases</h4>
-            <p>Deeper integrations, more complex architectures, broader applications.</p>
+            <div class="timeline-date">2024</div>
+            <h4>Functions vs Workflows</h4>
+            <p>Privacy-preserving stats code-gen, a desktop coding tool, and a stalled medical-translation effort.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item" data-scroll-target="#phase-3" role="button" tabindex="0" aria-label="Jump to Phase 03 — Long-Form Builds">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <div class="timeline-date">Late 2024 – 2025</div>
-            <h4>Developer Tooling</h4>
-            <p>VS Code extension for Claude, coding-focused LLM projects.</p>
+            <div class="timeline-date">Mid 2024 &ndash; End 2025</div>
+            <h4>Long-Form Builds</h4>
+            <p>Teacheraide for QTI assessment generation and Medaid for ICD billing in cardiology.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item" data-scroll-target="#phase-4" role="button" tabindex="0" aria-label="Jump to Phase 04 — Decision Support & Beyond">
           <div class="timeline-dot active"></div>
           <div class="timeline-content">
-            <div class="timeline-date">2025 – 2026</div>
-            <h4>Robotics &amp; Beyond</h4>
-            <p>LLM-driven robotic systems and advanced applications.</p>
+            <div class="timeline-date">2025 &ndash; 2026</div>
+            <h4>Decision Support &amp; Beyond</h4>
+            <p>Cardiology clinical decision support in progress; looking ahead to robotics.</p>
           </div>
         </div>
 
+        </div>
       </div>
     </div>
   </section>
@@ -112,118 +114,246 @@
       <div class="phase-header">
         <span class="phase-number">Phase 01</span>
         <h2 class="phase-title">Foundations</h2>
-        <span class="phase-period">Nov 2023 – Early 2024</span>
+        <span class="phase-period">Sep &ndash; Dec 2023</span>
       </div>
       <div class="projects-grid">
 
         <article class="project-card animate-in">
-          <div class="project-card-date">November 2023</div>
-          <h3><a href="articles/rag-biomedical.html">Building a RAG Study Assistant for Biomedical Students</a></h3>
+          <div class="project-card-date">September 2023</div>
+          <h3><a href="articles/clinical-trials-portal.html">A Statistics Portal for Clinical Trials, with GPT-4 in the Loop</a></h3>
           <p class="project-card-excerpt">
-            A Streamlit application using GPT-4 and Qdrant vector store to help
-            students prepare for their biomedical class. First encounter with
-            retrieval-augmented generation.
+            A Streamlit portal that collects the statistical tests I most needed for clinical
+            research &mdash; Cox Regression, Spearman, and others. Added a GPT-4 layer that
+            turned the numerical output into a plain-language interpretation. My first public
+            LLM-assisted tool.
+          </p>
+          <div class="project-card-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">GPT-4</span>
+            <span class="tech-tag">OpenAI API</span>
+            <span class="tech-tag">Statistics</span>
+          </div>
+        </article>
+
+        <article class="project-card animate-in">
+          <div class="project-card-date">October 2023</div>
+          <h3><a href="articles/clinical-protocols-pdf.html">Learning RAG on Real Clinical Protocols</a></h3>
+          <p class="project-card-excerpt">
+            A learning project where I built retrieval-augmented generation end-to-end for the first
+            time, adapting LangChain + Chroma tutorial code to a real corpus of Azerbaijani national
+            clinical protocols. Two variants: a simple Q&amp;A chain and a chat-with-memory follow-up.
+          </p>
+          <div class="project-card-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">RAG</span>
+            <span class="tech-tag">PDFs</span>
+            <span class="tech-tag">GPT-4</span>
+            <span class="tech-tag">LangChain</span>
+            <span class="tech-tag">Chroma</span>
+          </div>
+        </article>
+
+        <article class="project-card animate-in">
+          <div class="project-card-date">November 2023</div>
+          <h3><a href="articles/biomedchem-study-assistant.html">A Biomedical Study Assistant for My Students</a></h3>
+          <p class="project-card-excerpt">
+            A textbook-grounded Q&amp;A app for my biomedical students, built on OpenStax and
+            Rice University textbooks with LangChain, Qdrant, and GPT-4. Single text area,
+            Google-style. The technical part worked; getting students to actually use it did not.
           </p>
           <div class="project-card-stack">
             <span class="tech-tag">GPT-4</span>
             <span class="tech-tag">Qdrant</span>
-            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">LangChain</span>
             <span class="tech-tag">RAG</span>
+            <span class="tech-tag">Streamlit</span>
             <span class="tech-tag">Python</span>
           </div>
         </article>
 
         <article class="project-card animate-in">
-          <div class="project-card-date">Early 2024</div>
-          <h3><a href="articles/measles-chatbot.html">Measles Vaccination Chatbot for Azerbaijan</a></h3>
+          <div class="project-card-date">November 2023</div>
+          <h3><a href="articles/autoplot.html">Autoplot: Running Statistical Analysis Without Sending the Data</a></h3>
           <p class="project-card-excerpt">
-            A web-based chatbot built to inform the Azerbaijani population about
-            measles and the importance of vaccination. Public health meets LLMs.
+            The follow-up to the clinical-trials portal, published at autoplot.az. Instead of
+            pre-built calculators, the LLM wrote Python on the fly from the schema alone &mdash;
+            raw data never left the browser. A self-healing retry loop fed the traceback back to
+            the model until the code ran.
           </p>
           <div class="project-card-stack">
-            <span class="tech-tag">Streamlit</span>
-            <span class="tech-tag">LLM API</span>
-            <span class="tech-tag">Public Health</span>
             <span class="tech-tag">Python</span>
+            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">GPT-4-Turbo</span>
+            <span class="tech-tag">Code Generation</span>
+            <span class="tech-tag">Privacy</span>
+            <span class="tech-tag">Statistics</span>
+          </div>
+        </article>
+
+        <article class="project-card animate-in">
+          <div class="project-card-date">December 2023</div>
+          <h3><a href="articles/peyvendaz-measles-chatbot.html">Peyv&#601;ndaz: A Measles Awareness Chatbot in Azerbaijani</a></h3>
+          <p class="project-card-excerpt">
+            A measles-vaccination chatbot in Azerbaijani during the outbreak. First non-English
+            LLM work &mdash; Cohere embeddings (chosen after evaluating against OpenAI), Qdrant,
+            GPT-4-turbo, hardened guardrails. Useful lessons about who was ready for LLM tools
+            and who wasn&rsquo;t.
+          </p>
+          <div class="project-card-stack">
+            <span class="tech-tag">GPT-4-turbo</span>
+            <span class="tech-tag">Qdrant</span>
+            <span class="tech-tag">Cohere</span>
+            <span class="tech-tag">RAG</span>
+            <span class="tech-tag">Embeddings</span>
+            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">Guardrails</span>
           </div>
         </article>
 
       </div>
+      <a href="#top" class="back-to-top" aria-label="Back to top">&uarr; Back to top</a>
     </div>
   </section>
 
   <!-- Phase 2 -->
-  <section class="phase-section">
+  <section id="phase-2" class="phase-section">
     <div class="container">
       <div class="phase-header">
         <span class="phase-number">Phase 02</span>
-        <h2 class="phase-title">Expanding Scope</h2>
-        <span class="phase-period">Mid 2024</span>
+        <h2 class="phase-title">From Functions to Workflows</h2>
+        <span class="phase-period">2024</span>
       </div>
       <div class="projects-grid">
 
         <article class="project-card animate-in">
-          <div class="project-card-date">Mid 2024</div>
-          <h3><a href="articles/placeholder.html">Project Title Here</a></h3>
+          <div class="project-card-date">May 2024</div>
+          <h3><a href="articles/merck-translation-attempt.html">Translating the Merck Manuals into Azerbaijani: A Project That Ended at the Copyright Wall</a></h3>
           <p class="project-card-excerpt">
-            Replace this placeholder with your actual project description.
-            What problem did it solve? What was the outcome?
+            An attempt to build a respected, open Azerbaijani medical reference by translating the
+            Merck Manuals with a small group of physicians and medical students. A few articles in,
+            Merck declined any third-party translation. The project stopped, but the motivation
+            &mdash; better Azerbaijani-language medical resources to feed future RAG systems &mdash;
+            stayed.
           </p>
           <div class="project-card-stack">
-            <span class="tech-tag">Tech</span>
-            <span class="tech-tag">Stack</span>
+            <span class="tech-tag">Translation</span>
+            <span class="tech-tag">Azerbaijani</span>
+            <span class="tech-tag">Medical Corpus</span>
+            <span class="tech-tag">Copyright</span>
+          </div>
+        </article>
+
+        <article class="project-card animate-in">
+          <div class="project-card-date">November 2024</div>
+          <h3><a href="articles/deskcoder.html">Deskcoder: A Personal Desktop Coding Assistant, Before Codex and Claude Code</a></h3>
+          <p class="project-card-excerpt">
+            I was tired of copy-pasting code from a browser chat back into my editor, so I wrote a
+            small desktop app that called the LLM API and let me save the result straight to a file.
+            A primitive ancestor of what Codex and Claude Code do today &mdash; rough, but it
+            convinced me where the workflow was going.
+          </p>
+          <div class="project-card-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Desktop App</span>
+            <span class="tech-tag">tkinter</span>
+            <span class="tech-tag">GPT-4</span>
+            <span class="tech-tag">OpenAI API</span>
+            <span class="tech-tag">Code Editor</span>
           </div>
         </article>
 
       </div>
+      <a href="#top" class="back-to-top" aria-label="Back to top">&uarr; Back to top</a>
     </div>
   </section>
 
   <!-- Phase 3 -->
-  <section class="phase-section">
+  <section id="phase-3" class="phase-section">
     <div class="container">
       <div class="phase-header">
         <span class="phase-number">Phase 03</span>
-        <h2 class="phase-title">Developer Tooling</h2>
-        <span class="phase-period">Late 2024 – 2025</span>
+        <h2 class="phase-title">Long-Form Builds</h2>
+        <span class="phase-period">Mid 2024 &ndash; End 2025</span>
       </div>
       <div class="projects-grid">
 
         <article class="project-card animate-in">
-          <div class="project-card-date">Late 2024</div>
-          <h3><a href="articles/vscode-claude.html">VS Code Extension for Claude</a></h3>
+          <div class="project-card-date">Mid 2024 &ndash; End 2025</div>
+          <h3><a href="articles/teacheraide.html">Teacheraide: From a Socratic Tutor for Students to a Workflow for Teachers</a></h3>
           <p class="project-card-excerpt">
-            A Visual Studio Code extension integrating Claude into the
-            development workflow. From consumer to toolmaker.
+            Started as a Socratic tutor that refused to give students answers. Pivoted when it
+            became clear that students were not the right users for an LLM tool. Today
+            <em>teacheraide.fly.dev</em> lets a teacher build a full assessment in under ten
+            minutes, with images, and exports to any LMS in QTI format.
           </p>
           <div class="project-card-stack">
-            <span class="tech-tag">VS Code</span>
-            <span class="tech-tag">Claude API</span>
-            <span class="tech-tag">TypeScript</span>
-            <span class="tech-tag">Extension API</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Reflex</span>
+            <span class="tech-tag">Fly.io</span>
+            <span class="tech-tag">GPT-4</span>
+            <span class="tech-tag">QTI</span>
+            <span class="tech-tag">Education</span>
+          </div>
+        </article>
+
+        <article class="project-card animate-in">
+          <div class="project-card-date">Mid 2024 &ndash; End 2025</div>
+          <h3><a href="articles/medaid.html">Medaid: An LLM Assistant for Medical Billing in Azerbaijan</a></h3>
+          <p class="project-card-excerpt">
+            A tool for physicians to query the Azerbaijani State Mandatory Health Insurance service
+            and code list &mdash; the one that bills depend on and that nobody enjoys searching. A
+            cardiology-focused version was presented at the National Cardiology Conference in
+            December 2025.
+          </p>
+          <div class="project-card-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">RAG</span>
+            <span class="tech-tag">GPT-4</span>
+            <span class="tech-tag">Medical Coding</span>
+            <span class="tech-tag">Healthcare</span>
           </div>
         </article>
 
       </div>
+      <a href="#top" class="back-to-top" aria-label="Back to top">&uarr; Back to top</a>
     </div>
   </section>
 
   <!-- Phase 4 -->
-  <section class="phase-section">
+  <section id="phase-4" class="phase-section">
     <div class="container">
       <div class="phase-header">
         <span class="phase-number">Phase 04</span>
-        <h2 class="phase-title">Advanced Applications</h2>
-        <span class="phase-period">2025 – 2026</span>
+        <h2 class="phase-title">Decision Support &amp; Beyond</h2>
+        <span class="phase-period">2025 &ndash; 2026</span>
       </div>
       <div class="projects-grid">
 
         <article class="project-card animate-in">
-          <div class="project-card-date">2025 – Present</div>
+          <div class="project-card-date">2025 &ndash; Present</div>
+          <h3><a href="articles/cardiology-cdss.html">A Cardiology Clinical Decision Support System</a></h3>
+          <p class="project-card-excerpt">
+            Building on Medaid, the next step is a clinical decision support system for
+            cardiologists. Starting with cardiology because the local clinicians I work with are
+            unusually willing to push the digitalization side of the field. In active development.
+          </p>
+          <div class="project-card-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">RAG</span>
+            <span class="tech-tag">Clinical Decision Support</span>
+            <span class="tech-tag">Cardiology</span>
+            <span class="tech-tag">Healthcare</span>
+          </div>
+        </article>
+
+        <article class="project-card animate-in">
+          <div class="project-card-date">Looking Ahead</div>
           <h3><a href="articles/robotics-llm.html">LLM-Driven Robotics</a></h3>
           <p class="project-card-excerpt">
-            Bringing LLMs into physical systems. Robotics projects that
-            bridge the gap between language models and real-world action.
+            The longer-term arc. Once language models are reliably grounded in a workflow, the same
+            patterns extend to physical systems. Notes-only for now &mdash; the first concrete
+            robotics project is still ahead.
           </p>
           <div class="project-card-stack">
             <span class="tech-tag">Robotics</span>
@@ -233,6 +363,7 @@
         </article>
 
       </div>
+      <a href="#top" class="back-to-top" aria-label="Back to top">&uarr; Back to top</a>
     </div>
   </section>
 
@@ -242,8 +373,8 @@
       <span class="footer-text">&copy; 2026 — LLM Journal</span>
       <div class="footer-links">
         <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
-        <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/jivishov" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </footer>

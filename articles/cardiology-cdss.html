@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Cardiology Clinical Decision Support System &mdash; LLM Journal</title>
+  <meta name="description" content="A short placeholder note for the cardiology clinical decision support system that follows Medaid.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 04 &mdash; Decision Support &amp; Beyond</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:800px;">
+        A Cardiology Clinical Decision Support System
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">2025 &ndash; Present</span>
+        <span class="article-meta-item">Python &middot; RAG &middot; Clinical Decision Support &middot; Cardiology</span>
+        <span class="article-meta-item">~2 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        This project is the direct continuation of Medaid. Medaid stayed close to billing: a
+        physician described a case, the system retrieved candidates from the insurance service
+        list and ICD references, and the model proposed codes with a justification. The
+        cardiology clinical decision support system pushes the same pattern into a harder part
+        of clinical work.
+      </p>
+
+      <p>
+        Cardiology is the first focus because the local clinicians I work with have been the
+        most active group in trying digital tools in practice. That matters. A decision support
+        tool cannot be designed only from the outside; it needs people who will react to early
+        versions, point out where the workflow is wrong, and say when the output sounds useful
+        but would not survive contact with a real clinic.
+      </p>
+
+      <p>
+        The shape of the system is still the one I trust most: local domain knowledge,
+        structured retrieval, and a model that proposes rather than decides. The clinician stays
+        responsible for the decision. The system's job is to surface relevant context, organize
+        the case, and make the next step easier to inspect.
+      </p>
+
+      <p>
+        This page is a placeholder until the project has enough public detail to write a full
+        case study without pretending the work is more finished than it is.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="medaid.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">Medaid: An LLM Assistant for Medical Billing in Azerbaijan</div>
+      </a>
+      <a href="robotics-llm.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">LLM-Driven Robotics</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

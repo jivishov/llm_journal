@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deskcoder: A Personal Desktop Coding Assistant &mdash; LLM Journal</title>
+  <meta name="description" content="A desktop chat-and-code app I built when I was tired of copy-pasting code between a browser tab and my editor. A primitive ancestor of what Codex and Claude Code do today.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 02 &mdash; From Functions to Workflows</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:800px;">
+        Deskcoder: A Personal Desktop Coding Assistant, Before Codex and Claude Code
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">November 2024</span>
+        <span class="article-meta-item">Python &middot; tkinter &middot; GPT-4 &middot; OpenAI API</span>
+        <span class="article-meta-item">~4 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        By late 2024 I was spending hours every week moving code between a browser chat and my
+        editor. The loop was bad: copy code out of a tab, paste it into my editor, run it, paste
+        the error back into the tab, repeat. I wanted the LLM next to my code, not next to my
+        browser.
+      </p>
+
+      <p>
+        Deskcoder was a tkinter + customtkinter desktop app. By the standards of Codex or Claude
+        Code today it was rough &mdash; no project-wide context, no diffs, no proper undo. By my
+        standards at the time, though, it had grown past &ldquo;small&rdquo;: a file explorer
+        pane, an editor pane, a chat interface, drag-and-drop file loading, a hotkey-triggered
+        screenshot capture that pasted directly into the chat, and saved chat sessions on disk.
+        Three days of evenings, roughly.
+      </p>
+
+      <p>
+        What deskcoder gave me, more than time saved, was a glimpse of where things were heading.
+        Once the model is one button away from the file you are editing, the friction of asking
+        drops to almost nothing, and you start asking for smaller and more frequent changes. That
+        shift in cadence is what made the difference. It was not about whether GPT-4 wrote better
+        code than I would have. It was about how cheaply I could now consult it.
+      </p>
+
+      <p>
+        I retired deskcoder once Codex and Claude Code matured. They do most of what deskcoder
+        did, inside the editor, with proper diffs and project context, and there was no point
+        keeping mine alive. The sharper lesson the build left me with was about durability:
+        anyone with more resources and a stronger team would eventually fold any single-function
+        tool I built into the model itself, and the moment they did, my version would be
+        obsolete. The work worth doing for the long run had to live somewhere a single feature
+        could not replace it &mdash; in a multi-step workflow, in a domain that took years to
+        understand. That is the realization that shaped Teacheraide and Medaid through the rest
+        of 2024 and into 2025.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="merck-translation-attempt.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">Translating the Merck Manuals into Azerbaijani</div>
+      </a>
+      <a href="teacheraide.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Teacheraide: From a Socratic Tutor for Students to a Workflow for Teachers</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

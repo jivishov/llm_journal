@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning RAG on Real Clinical Protocols &mdash; LLM Journal</title>
+  <meta name="description" content="Learning retrieval-augmented generation end-to-end by adapting LangChain + Chroma tutorial code to a real corpus of Azerbaijani national clinical protocols.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 01 &mdash; Foundations</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:750px;">
+        Learning RAG on Real Clinical Protocols
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">October 2023</span>
+        <span class="article-meta-item">Python &middot; LangChain &middot; Chroma &middot; GPT-4 &middot; PDFs</span>
+        <span class="article-meta-item">~5 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        Once the clinical-trials portal was out, the next thing I wanted to try was asking
+        questions over documents. Clinical protocols felt like the natural test case. They are
+        dense, full of thresholds and dosages and decision steps, and they are exactly the kind
+        of text a physician glances at mid-shift to refresh one specific detail. Reading the
+        whole PDF every time is not realistic; control-F is faster but blunt. If the LLM could
+        answer a focused question against the protocol and point me at the matching paragraph,
+        the use was clear.
+      </p>
+
+      <p>
+        I didn&rsquo;t invent the architecture for this; I learned it. The starting point was a
+        couple of LangChain + Chroma multi-document retriever tutorials on YouTube. I adapted
+        that code to a real corpus &mdash; four Azerbaijani national clinical protocols (brain
+        death 2023, diabetes 2021, antimicrobial therapy 2022, antenatal care 2022) plus a
+        Russian Komarovsky pediatric medications reference for cross-language testing. Two
+        variants came out of it: a simple retrieval-QA chain, and a chat-with-memory follow-up.
+      </p>
+
+      <p>
+        Chunked Azerbaijani protocol PDFs, embedded with OpenAI, persisted to a Chroma vector
+        store. A retrieval-QA chain matched a question to the top-k chunks and let GPT-4 answer
+        from them. A second script swapped Chroma for FAISS and added conversation memory so a
+        clinician could ask a follow-up without restating the case.
+      </p>
+
+      <p>
+        The first time I asked a real clinical question against the corpus and got back a focused
+        answer with the matching paragraph quoted underneath, I knew this pattern was going to be
+        the spine of most things I built next. The same shape applies anywhere the reference
+        material is dense, structured, and consulted in fragments rather than read end to end.
+      </p>
+
+      <p>
+        This experiment never grew past a local script. There was no UI worth showing, no
+        deployment, no users beyond me. What it gave me was the muscle memory: chunk sizes,
+        retrieval depth, embedding choice, the difference between a system prompt that lets the
+        model invent and one that holds it inside the retrieved context. The biomedical study
+        assistant I built the next month is what I&rsquo;d call my first proper RAG project
+        &mdash; designed from the problem rather than from a tutorial. It only existed because
+        this one came first.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="clinical-trials-portal.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">A Statistics Portal for Clinical Trials</div>
+      </a>
+      <a href="biomedchem-study-assistant.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">A Biomedical Study Assistant for My Students</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

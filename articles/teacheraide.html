@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacheraide: From a Socratic Tutor for Students to a Workflow for Teachers &mdash; LLM Journal</title>
+  <meta name="description" content="Teacheraide started as a Socratic tutor that refused to give students answers. It pivoted when it became clear that students were not the right users. Today it lets a teacher build a full assessment in under ten minutes with specified question-type and Bloom-level distributions, and exports to any LMS in QTI format.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">LLM<span>.</span>journal</a>
+      <nav class="header-nav">
+        <a href="../index.html#timeline">Timeline</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun">&#9728;</span>
+            <span class="theme-toggle-icon icon-moon">&#9790;</span>
+          </div>
+          <div class="theme-toggle-thumb"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="container">
+      <a href="../index.html" class="article-back">&larr; Back to all projects</a>
+
+      <div class="hero-label">Phase 03 &mdash; Long-Form Builds</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;letter-spacing:-0.02em;max-width:820px;">
+        Teacheraide: From a Socratic Tutor for Students to a Workflow for Teachers
+      </h1>
+
+      <div class="article-meta">
+        <span class="article-meta-item">Mid 2024 &ndash; End 2025</span>
+        <span class="article-meta-item">Python &middot; Reflex &middot; Fly.io &middot; GPT-4 &middot; QTI</span>
+        <span class="article-meta-item">~7 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <div class="container">
+    <div class="article-body">
+
+      <p>
+        Around mid-2024, during the experiments of that year, I started to notice a pattern in my
+        own work. Almost everything I had built was a single function or a single feature, a
+        clean wrapper around what the LLM could already do. That made the work fast but it also
+        made the work fragile. If a function was simple enough for me to build in a weekend, it
+        was simple enough that someone with more resources would eventually bundle the same
+        feature into the model itself, and my version would become obsolete. The interesting
+        space, I decided, was the opposite. Problems that need a multi-step workflow, deep domain
+        knowledge, or context that does not fit in a single prompt &mdash; those would still need
+        to be built by hand for a long time. Teacheraide started inside that decision.
+      </p>
+
+      <p>
+        The first version was a Socratic tutor. The premise was strict: when a student asked a
+        question, the tutor would not answer. It would ask the student a question back &mdash;
+        one that, if answered, would lead the student a step closer to the answer they were
+        after. When the student got stuck, the tutor would ask a smaller, more specific question,
+        and so on until the student arrived at the answer themselves. The point was to teach
+        reasoning, not to dispense facts.
+      </p>
+
+      <p>
+        The technical part of that was harder than it sounds. GPT-3.5, and later GPT-4 in early
+        2024, had a strong instinct to dump every question at once, a list of five guiding
+        questions neatly numbered in a single response. That defeats the whole exercise. A
+        Socratic dialogue is one question at a time. Getting the model to ask exactly one
+        question, wait, and respond to the student&rsquo;s actual answer took careful prompting
+        and a fair amount of system-message engineering around what counts as a turn.
+      </p>
+
+      <p>
+        It worked. I had a tutor that asked questions, waited, reacted, and only revealed the
+        answer when the student had genuinely gotten there. But it never made it to a real
+        deployment for a few practical reasons. Hosting it for any meaningful number of students
+        was expensive on the API. At a hundred students with serious usage, the bill would have
+        been substantial for someone running this on the side of a primary job. More
+        importantly, I was watching how students actually interacted with the tool, and the
+        lesson was the same one I had taken from the biomedical study assistant a year earlier:
+        students who do not yet have a foundation in a subject do not know how to ask good
+        questions, and they do not know how to recognize a good answer. The Socratic format made
+        that gap sharper, not smaller.
+      </p>
+
+      <p>
+        That is the pivot that became Teacheraide. The right user for an LLM tool in a classroom
+        is not the student. It is the teacher. Teachers are domain experts. They already know how
+        to ask, how to test, and how to read what an LLM gives back. If the model can take the
+        work of producing assessment materials off their plate &mdash; the rote, time-consuming
+        part of teaching &mdash; the time it frees up is the time teachers spend with students
+        one on one, which is the part of education that matters most. The teacher stays in the
+        loop, the student gets more of the teacher, and the LLM does the part it is actually
+        good at.
+      </p>
+
+      <p>
+        Today <em>teacheraide.fly.dev</em> is a workflow for building assessments. A teacher
+        provides a set of learning objectives, optional reference material, optional images, and
+        a format. The app drives a series of model calls that produce questions targeted at
+        those objectives, with answer keys and distractors. With the most recent model
+        generation, the model can also produce questions that include images. The whole flow
+        takes less than ten minutes per assessment.
+      </p>
+
+      <p>
+        What a teacher can ask for is granular. Beyond the objectives and reference material,
+        they specify the question-type distribution &mdash; multiple choice (MCQ),
+        multiple-response (MRQ), fill-in-the-blank, ordering, matching, and short essay &mdash;
+        and the cognitive distribution across Bloom&rsquo;s levels (remember, understand, apply,
+        analyze, evaluate, create). A teacher can ask, for instance, for an assessment that is
+        40% MCQ and 20% essay, with 30% of items targeting application and 20% analysis. The app
+        drives the model calls to honor those targets and validates the produced set against the
+        requested distribution before handing back the final export.
+      </p>
+
+      <p>
+        The export format matters more than it sounds. Most schools and universities run a
+        learning management system &mdash; Moodle, Canvas, Blackboard, others &mdash; and all of
+        them speak QTI, the standard interchange format for assessment items. Teacheraide
+        exports in QTI so the questions land straight into whichever LMS the school uses. The
+        QTI format itself is verbose, and an attribute out of place is enough to make an LMS
+        reject the import.
+      </p>
+
+      <p>
+        The split is a deliberate division of responsibility. The LLM returns a clean structured
+        intermediate &mdash; a list of question items with stems, choices, objectives, type
+        tags, and Bloom-level tags. A deterministic server-side converter then emits the final
+        IMS QTI 2.1 XML from that intermediate. The model handles the part that needs
+        intelligence; the application handles the part that needs to be exactly right every
+        time, on every export.
+      </p>
+
+      <div class="demo-embed">
+        <div class="demo-embed-header">
+          <span>Live application</span>
+          <span>Fly.io</span>
+        </div>
+        <iframe
+          src="https://teacheraide.fly.dev/"
+          title="Teacheraide live application"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <p>
+        Looking back at the eighteen months it took to get Teacheraide from idea to running tool,
+        the two decisions that mattered most were the user pivot and the deterministic
+        conversion layer. Picking teachers over students made the product usable. Pushing QTI
+        generation out of the model and into plain server-side code made the product reliable.
+        Neither of those decisions was about prompting or model choice. Both were about being
+        honest about what the LLM was good at, and what it was not, and putting the work in the
+        right place.
+      </p>
+
+      <p>
+        The Socratic tutor itself never shipped, but the instinct behind it &mdash; that the
+        valuable thing in education is the back-and-forth, not the answer &mdash; is what
+        Teacheraide carries forward in a different shape. If a teacher has an extra hour because
+        the assessment generated itself, that hour goes to a student. Humans teaching humans.
+        The model stays in the loop, but it stays in the part of the loop where it belongs.
+      </p>
+
+    </div>
+
+    <!-- Series Navigation -->
+    <nav class="series-nav">
+      <a href="deskcoder.html" class="series-nav-item prev">
+        <div class="series-nav-label">&larr; Previous Project</div>
+        <div class="series-nav-title">Deskcoder: A Personal Desktop Coding Assistant</div>
+      </a>
+      <a href="medaid.html" class="series-nav-item next">
+        <div class="series-nav-label">Next Project &rarr;</div>
+        <div class="series-nav-title">Medaid: An LLM Assistant for Medical Billing in Azerbaijan</div>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-text">&copy; 2026 &mdash; LLM Journal</span>
+      <div class="footer-links">
+        <a href="https://virtuallab.az" target="_blank" rel="noopener">VirtualLab.az</a>
+        <a href="https://github.com/jivishov" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
